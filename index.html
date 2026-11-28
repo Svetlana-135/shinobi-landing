@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHINOBI — Тату-студия в Краснодаре</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes glitchLine {
+      0% { transform: translateX(-100%); opacity: 0; }
+      50% { opacity: 0.5; }
+      100% { transform: translateX(200%); opacity: 0; }
+    }
+    @keyframes expandWidth {
+      from { width: 0; }
+      to { width: 120px; }
+    }
+    @keyframes particleFloat {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 0.6; }
+      100% { transform: translateY(-100px); opacity: 0; }
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 0.08; transform: scale(1); }
+    }
+    @keyframes drawBorder {
+      from { stroke-dashoffset: 400; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* ===== REVEAL ON SCROLL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+    .reveal-delay-4 { transition-delay: 0.6s; }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.6), #0a0a0a);
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.8), transparent 50%, rgba(0,0,0,0.5));
+      z-index: 1;
+    }
+
+    /* Particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.3);
+      animation: particleFloat linear infinite;
+    }
+
+    /* Japanese characters */
+    .jp-char {
+      position: absolute;
+      z-index: 10;
+      font-family: 'Noto Sans JP', serif;
+      font-weight: 700;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+    .jp-char-1 {
+      top: 80px;
+      right: 40px;
+      font-size: 250px;
+      opacity: 0;
+      animation: scaleIn 2s ease 1s forwards;
+    }
+    .jp-char-2 {
+      bottom: 160px;
+      left: 40px;
+      font-size: 180px;
+      opacity: 0;
+      animation: fadeIn 2s ease 1.5s forwards;
+      /* override to 0.04 */
+    }
+
+    /* Decorative frame */
+    .hero-frame {
+      position: absolute;
+      inset: 32px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    @media (min-width: 768px) {
+      .hero-frame { inset: 48px; }
+    }
+    .hero-frame svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-frame rect {
+      fill: none;
+      stroke: #dc2626;
+      stroke-width: 0.1;
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: drawBorder 3s ease 0.5s forwards;
+      opacity: 0.2;
+    }
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+    }
+    .corner-tl { top: 0; left: 0; border-top: 1px solid rgba(220,38,38,0.4); border-left: 1px solid rgba(220,38,38,0.4); }
+    .corner-tr { top: 0; right: 0; border-top: 1px solid rgba(220,38,38,0.4); border-right: 1px solid rgba(220,38,38,0.4); }
+    .corner-bl { bottom: 0; left: 0; border-bottom: 1px solid rgba(220,38,38,0.4); border-left: 1px solid rgba(220,38,38,0.4); }
+    .corner-br { bottom: 0; right: 0; border-bottom: 1px solid rgba(220,38,38,0.4); border-right: 1px solid rgba(220,38,38,0.4); }
+
+    /* Top red line */
+    .top-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #dc2626, transparent);
+      z-index: 30;
+    }
+
+    /* Side text */
+    .side-text {
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    @media (min-width: 1024px) {
+      .side-text { display: flex; }
+    }
+    .side-text .line {
+      width: 1px;
+      height: 80px;
+    }
+    .side-text .line-top { background: linear-gradient(to bottom, transparent, rgba(220,38,38,0.5)); }
+    .side-text .line-bot { background: linear-gradient(to top, transparent, rgba(220,38,38,0.5)); }
+    .side-text span {
+      font-size: 10px;
+      letter-spacing: 0.5em;
+      color: #4b5563;
+      writing-mode: vertical-rl;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px;
+      animation: slideDown 0.8s ease forwards;
+    }
+    @media (min-width: 768px) {
+      .nav { padding: 24px 48px; }
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(45deg);
+      transition: transform 0.5s ease;
+    }
+    .nav-logo-icon:hover {
+      transform: rotate(135deg);
+    }
+    .nav-logo-icon span {
+      color: #dc2626;
+      font-weight: 700;
+      font-size: 14px;
+      transform: rotate(-45deg);
+      font-family: 'Noto Sans JP', serif;
+    }
+    .nav-logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 32px;
+    }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: #d1d5db;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #dc2626;
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: #ef4444; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .nav-cta { display: flex; }
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #dc2626;
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: #b91c1c;
+      transform: scale(1.05);
+    }
+    .btn-primary:active { transform: scale(0.95); }
+
+    /* ===== HERO CONTENT ===== */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      border: 1px solid #374151;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      margin-bottom: 24px;
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+    @media (min-width: 768px) {
+      .hero-badge { font-size: 14px; }
+    }
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: #dc2626;
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+    .hero-title {
+      font-size: clamp(3.5rem, 12vw, 10rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 8px;
+      position: relative;
+      animation: fadeInUp 1s ease 0.5s both;
+    }
+    .hero-title span {
+      background: linear-gradient(to bottom, #fff, #fff, #4b5563);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-title .glitch {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent, rgba(220,38,38,0.2), transparent);
+      clip-path: inset(20% 0 60% 0);
+      animation: glitchLine 3s ease infinite;
+      animation-delay: 2s;
+    }
+    .hero-subtitle {
+      font-family: 'Noto Sans JP', serif;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: rgba(220, 38, 38, 0.7);
+      font-weight: 300;
+      letter-spacing: 0.5em;
+      margin-bottom: 16px;
+      animation: fadeIn 1s ease 0.8s both;
+    }
+    .hero-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #dc2626, transparent);
+      margin-bottom: 32px;
+      animation: expandWidth 1s ease 1s both;
+    }
+    .hero-desc {
+      color: #9ca3af;
+      font-size: 16px;
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      animation: fadeInUp 0.8s ease 1s both;
+    }
+    @media (min-width: 768px) {
+      .hero-desc { font-size: 18px; }
+    }
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 64px;
+      animation: fadeInUp 0.8s ease 1.2s both;
+    }
+    @media (min-width: 640px) {
+      .hero-buttons { flex-direction: row; }
+    }
+    .btn-hero-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #dc2626;
+      color: #fff;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .btn-hero-primary:hover {
+      background: #b91c1c;
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(220, 38, 38, 0.5);
+    }
+    .btn-hero-primary:active { transform: scale(0.95); }
+    .btn-hero-primary .shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+    }
+    .btn-hero-primary:hover .shine {
+      transform: translateX(100%);
+    }
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #4b5563;
+      color: #fff;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border-radius: 2px;
+      cursor: pointer;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+    .btn-hero-secondary:hover {
+      border-color: #dc2626;
+      background: rgba(220, 38, 38, 0.1);
+      transform: scale(1.05);
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+      animation: fadeInUp 0.8s ease 1.5s both;
+    }
+    @media (min-width: 768px) {
+      .stats { gap: 64px; }
+    }
+    .stat { text-align: center; }
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      transition: color 0.3s ease;
+    }
+    @media (min-width: 768px) {
+      .stat-value { font-size: 36px; }
+    }
+    .stat:hover .stat-value { color: #ef4444; }
+    .stat-label {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 4px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    @media (min-width: 768px) {
+      .stat-label { font-size: 14px; }
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: fadeIn 1s ease 2.5s both;
+    }
+    .scroll-indicator span {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #4b5563;
+    }
+    .scroll-indicator i {
+      color: #4b5563;
+      animation: bounceDown 1.5s ease infinite;
+      animation-delay: 2.5s;
+    }
+
+    /* ===== WORKS SECTION ===== */
+    .section { padding: 96px 24px; position: relative; }
+    @media (min-width: 768px) {
+      .section { padding: 96px 48px; }
+    }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-tag {
+      font-size: 14px;
+      color: #dc2626;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.75rem);
+      font-weight: 900;
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+    .section-title .accent { color: #dc2626; }
+    .section-line {
+      width: 80px;
+      height: 1px;
+      background: #dc2626;
+      margin: 0 auto;
+    }
+    .section-desc {
+      color: #6b7280;
+      margin-top: 16px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Works grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) {
+      .works-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+    .work-card:hover { transform: translateY(-5px); }
+    .work-card-img {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+    .work-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .work-card:hover .work-card-img img {
+      transform: scale(1.1);
+    }
+    .work-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .work-card:hover .work-card-overlay { opacity: 1; }
+    .work-card-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      transform: translateY(16px);
+      opacity: 0;
+      transition: all 0.5s ease;
+    }
+    .work-card:hover .work-card-info {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .work-card-info h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .work-card-info p {
+      font-size: 14px;
+      color: #f87171;
+      margin-top: 4px;
+    }
+    .work-card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .work-card:hover .work-card-badge { opacity: 1; }
+    .work-card-badge span {
+      color: #fff;
+      font-size: 12px;
+      font-family: 'Noto Sans JP', serif;
+    }
+    .works-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #374151;
+      color: #d1d5db;
+      padding: 12px 32px;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      border-color: #dc2626;
+      color: #ef4444;
+    }
+
+    /* ===== FEATURES SECTION ===== */
+    .features-section {
+      background: linear-gradient(to bottom, #0a0a0a, #0f0f0f, #0a0a0a);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .feature-card {
+      border: 1px solid #1f2937;
+      padding: 24px;
+      border-radius: 2px;
+      text-align: center;
+      transition: all 0.5s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(220, 38, 38, 0.5);
+      background: rgba(220, 38, 38, 0.05);
+    }
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(45deg);
+      transition: all 0.5s ease;
+    }
+    .feature-card:hover .feature-icon {
+      border-color: #dc2626;
+      background: rgba(220, 38, 38, 0.1);
+    }
+    .feature-icon i {
+      color: #dc2626;
+      font-size: 24px;
+      transform: rotate(-45deg);
+    }
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      position: relative;
+      padding: 96px 24px;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .cta-section { padding: 96px 48px; }
+    }
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .cta-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.2;
+    }
+    .cta-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #0a0a0a, rgba(10,10,10,0.9), rgba(10,10,10,0.7));
+    }
+    .cta-content {
+      position: relative;
+      z-index: 10;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cta-jp {
+      font-family: 'Noto Sans JP', serif;
+      font-size: clamp(4rem, 10vw, 6rem);
+      opacity: 0.1;
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .cta-content h2 {
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+    .cta-content h2 .accent { color: #dc2626; }
+    .cta-content p {
+      color: #9ca3af;
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .cta-buttons { flex-direction: row; }
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      border-top: 1px solid rgba(31, 41, 55, 0.5);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+    @media (min-width: 768px) {
+      .footer-inner { padding: 32px 48px; }
+    }
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .footer-top {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-logo-icon {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(45deg);
+    }
+    .footer-logo-icon span {
+      color: #dc2626;
+      font-size: 10px;
+      font-weight: 700;
+      transform: rotate(-45deg);
+      font-family: 'Noto Sans JP', serif;
+    }
+    .footer-logo-text {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .footer-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+    .footer-info-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-info-item i { color: #dc2626; font-size: 12px; }
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-socials a {
+      color: #4b5563;
+      transition: color 0.3s ease;
+    }
+    .footer-socials a:hover { color: #ef4444; }
+    .footer-copy {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #374151;
+    }
+
+    /* ===== WAVE DECORATION ===== */
+    .wave-decor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 128px;
+      color: #dc2626;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+    @media (min-width: 768px) {
+      .mobile-menu-btn { display: none; }
+    }
+    .mobile-menu-btn span {
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      transition: all 0.3s ease;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.98);
+      z-index: 100;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.active { display: flex; }
+    .mobile-menu a {
+      font-size: 24px;
+      font-weight: 600;
+      color: #d1d5db;
+      transition: color 0.3s ease;
+    }
+    .mobile-menu a:hover { color: #ef4444; }
+    .mobile-menu-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-size: 28px;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
+    <a href="#works" onclick="closeMobileMenu()">Работы</a>
+    <a href="#" onclick="closeMobileMenu()">Мастера</a>
+    <a href="#" onclick="closeMobileMenu()">Стили</a>
+    <a href="#" onclick="closeMobileMenu()">О нас</a>
+    <a href="#" onclick="closeMobileMenu()">Контакты</a>
+    <a href="tel:+79001234567" class="btn-primary" onclick="closeMobileMenu()">
+      <i class="fas fa-phone" style="font-size:12px"></i> Записаться
+    </a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <!-- Background -->
+    <div class="hero-bg">
+      <img id="heroBg" src="https://image.qwenlm.ai/generated-images/8ec252cf-2330-44ee-bb07-d867cb00ae08/_result.png" alt="SHINOBI Studio" />
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Japanese characters -->
+    <div class="jp-char jp-char-1">忍</div>
+    <div class="jp-char jp-char-2" style="opacity:0.04">刺青</div>
+
+    <!-- Decorative frame -->
+    <div class="hero-frame">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <rect x="1" y="1" width="98" height="98" />
+      </svg>
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+    </div>
+
+    <!-- Top line -->
+    <div class="top-line"></div>
+
+    <!-- Side text -->
+    <div class="side-text">
+      <div class="line line-top"></div>
+      <span>SHINOBI TATTOO</span>
+      <div class="line line-bot"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="nav-logo">
+        <div class="nav-logo-icon"><span>忍</span></div>
+        <span class="nav-logo-text">SHINOBI</span>
+      </div>
+      <div class="nav-links">
+        <a href="#works">Работы</a>
+        <a href="#">Мастера</a>
+        <a href="#">Стили</a>
+        <a href="#">О нас</a>
+        <a href="#">Контакты</a>
+      </div>
+      <a href="tel:+79001234567" class="btn-primary nav-cta">
+        <i class="fas fa-phone" style="font-size:12px"></i> Записаться
+      </a>
+      <div class="mobile-menu-btn" id="mobileMenuBtn">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Тату-студия в Краснодаре
+      </div>
+
+      <h1 class="hero-title">
+        <span>SHINOBI</span>
+        <div class="glitch"></div>
+      </h1>
+
+      <div class="hero-subtitle">忍タトゥースタジオ</div>
+
+      <div class="hero-divider"></div>
+
+      <p class="hero-desc">
+        Искусство на коже — наша стихия. Авторские работы в стилях ориентал, 
+        реализм, графика и японская традиция. Каждая татуировка — история, рассказанная мастером.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn-hero-primary">
+          <span class="shine"></span>
+          <i class="fas fa-comment-dots" style="font-size:16px"></i>
+          Записаться на сеанс
+        </button>
+        <a href="#works" class="btn-hero-secondary">
+          <i class="fas fa-sparkles" style="font-size:16px"></i>
+          Смотреть работы
+        </a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value">7+</div>
+          <div class="stat-label">Лет опыта</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">3000+</div>
+          <div class="stat-label">Работ</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">5</div>
+          <div class="stat-label">Мастеров</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">4.9</div>
+          <div class="stat-label">Рейтинг</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ===== WORKS ===== -->
+  <section class="section" id="works">
+    <!-- Wave decoration -->
+    <svg class="wave-decor" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 50 Q25 20 50 50 T100 50 T150 50 T200 50" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+      <path d="M0 60 Q25 30 50 60 T100 60 T150 60 T200 60" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+      <path d="M0 70 Q25 40 50 70 T100 70 T150 70 T200 70" stroke="currentColor" stroke-width="0.5" opacity="0.1"/>
+    </svg>
+
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-tag">Portfolio</div>
+        <h2 class="section-title">Наши <span class="accent">работы</span></h2>
+        <div class="section-line"></div>
+        <p class="section-desc">Каждая работа — уникальное произведение искусства, созданное с вниманием к деталям</p>
+      </div>
+
+      <div class="works-grid">
+        <div class="work-card reveal reveal-delay-1">
+          <div class="work-card-img">
+            <img src="https://image.qwenlm.ai/generated-images/b9aae117-ad5c-4759-a5b9-34dec34748d4/_result.png" alt="Дракон Рю" />
+          </div>
+          <div class="work-card-overlay"></div>
+          <div class="work-card-info">
+            <h3>Дракон Рю</h3>
+            <p>Ориентал</p>
+          </div>
+          <div class="work-card-badge"><span>忍</span></div>
+        </div>
+        <div class="work-card reveal reveal-delay-2">
+          <div class="work-card-img">
+            <img src="https://image.qwenlm.ai/generated-images/6cbf9bc8-2a8a-4b1c-909e-2d2af026e07a/_result.png" alt="Процесс" />
+          </div>
+          <div class="work-card-overlay"></div>
+          <div class="work-card-info">
+            <h3>Процесс</h3>
+            <p>Реализм</p>
+          </div>
+          <div class="work-card-badge"><span>忍</span></div>
+        </div>
+        <div class="work-card reveal reveal-delay-3">
+          <div class="work-card-img">
+            <img src="https://image.qwenlm.ai/generated-images/8ec252cf-2330-44ee-bb07-d867cb00ae08/_result.png" alt="Атмосфера" />
+          </div>
+          <div class="work-card-overlay"></div>
+          <div class="work-card-info">
+            <h3>Атмосфера</h3>
+            <p>Японская традиция</p>
+          </div>
+          <div class="work-card-badge"><span>忍</span></div>
+        </div>
+      </div>
+
+      <div class="works-cta reveal">
+        <a href="#" class="btn-outline">
+          <i class="fab fa-instagram"></i>
+          Все работы в Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="section features-section">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-tag">Почему мы</div>
+        <h2 class="section-title">Путь <span class="accent">синоби</span></h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon"><i class="fas fa-award"></i></div>
+          <h3>Мастерство</h3>
+          <p>Сертифицированные мастера с опытом от 5 лет</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+          <h3>Стерильность</h3>
+          <p>Одноразовые расходники, автоклавная стерилизация</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon"><i class="fas fa-star"></i></div>
+          <h3>Качество</h3>
+          <p>Премиальные пигменты, только проверенные материалы</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-4">
+          <div class="feature-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+          <h3>Индивидуальность</h3>
+          <p>Каждый эскиз разрабатывается персонально</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="cta-bg">
+      <img src="https://image.qwenlm.ai/generated-images/6cbf9bc8-2a8a-4b1c-909e-2d2af026e07a/_result.png" alt="" />
+    </div>
+    <div class="cta-content reveal">
+      <div class="cta-jp">予約</div>
+      <h2>Готовы к новой <span class="accent">истории</span> на&nbsp;коже?</h2>
+      <p>Запишитесь на бесплатную консультацию. Обсудим вашу идею, подберём стиль и мастера.</p>
+      <div class="cta-buttons">
+        <button class="btn-hero-primary">
+          <span class="shine"></span>
+          <i class="fas fa-comment-dots" style="font-size:16px"></i>
+          Написать в Telegram
+        </button>
+        <a href="tel:+79001234567" class="btn-hero-secondary">
+          <i class="fas fa-phone" style="font-size:16px"></i>
+          +7 (900) 123-45-67
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><span>忍</span></div>
+          <span class="footer-logo-text">SHINOBI TATTOO</span>
+        </div>
+        <div class="footer-info">
+          <div class="footer-info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Краснодар, ул. Красная, 176</span>
+          </div>
+          <div class="footer-info-item">
+            <i class="fas fa-clock"></i>
+            <span>Ежедневно 10:00 — 22:00</span>
+          </div>
+        </div>
+        <div class="footer-socials">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-telegram"></i></a>
+          <a href="#"><i class="fab fa-vk"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-copy">© 2024 SHINOBI Tattoo Studio. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== PARTICLES =====
+    (function() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 3 + 1;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        container.appendChild(p);
+      }
+    })();
+
+    // ===== PARALLAX =====
+    (function() {
+      const heroBg = document.getElementById('heroBg');
+      let ticking = false;
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          requestAnimationFrame(function() {
+            const scrollY = window.scrollY;
+            heroBg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+    })();
+
+    // ===== REVEAL ON SCROLL =====
+    (function() {
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+
+    // ===== MOBILE MENU =====
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+    mobileMenuBtn.addEventListener('click', function() {
+      mobileMenu.classList.add('active');
+    });
+    mobileMenuClose.addEventListener('click', function() {
+      mobileMenu.classList.remove('active');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('active');
+    }
+
+    // ===== COUNTER ANIMATION =====
+    (function() {
+      const statValues = document.querySelectorAll('.stat-value');
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const text = el.textContent;
+            const num = parseFloat(text);
+            const suffix = text.replace(/[0-9.]/g, '');
+            const isFloat = text.includes('.');
+            const duration = 1500;
+            const start = performance.now();
+
+            function animate(now) {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = num * eased;
+
+              if (isFloat) {
+                el.textContent = current.toFixed(1) + suffix;
+              } else {
+                el.textContent = Math.floor(current) + suffix;
+              }
+
+              if (progress < 1) {
+                requestAnimationFrame(animate);
+              } else {
+                el.textContent = text;
+              }
+            }
+            requestAnimationFrame(animate);
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      statValues.forEach(function(el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>
